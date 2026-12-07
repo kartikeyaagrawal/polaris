@@ -115,7 +115,8 @@ tasks.register("run") {
 tasks.named<QuarkusDev>("quarkusDev") {
   jvmArgs =
     listOf(
-      "-Dpolaris.bootstrap.credentials=POLARIS,root,s3cr3t",
+      "-Dpolaris.bootstrap.credentials=" +
+        (System.getProperty("polaris.bootstrap.credentials") ?: "POLARIS,root,s3cr3t"),
       "-Dquarkus.console.color=true",
       "-Dquarkus.observability.lgtm.enabled=false",
       "-Dpolaris.features.\"ALLOW_INSECURE_STORAGE_TYPES\"=true",
